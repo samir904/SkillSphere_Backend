@@ -1,0 +1,33 @@
+// Entry point for SkillSphere backend
+const http = require("http");
+const app = require("./app");
+const connectDB = require("./config/db");
+const env = require("./config/env");
+
+// Connect to database
+connectDB();
+
+// Seed sample opportunities on boot (idempotent: only when none exist).
+// This keeps the running app populated even with the in-memory MongoDB,
+// whose data is separate from a one-off `node src/seed.js` process.
+const Opportunity = require("./models/Opportunity");
+const { opportunities } = require("./seedData");
+(async () => {
+  try {
+    const count = await Opportunity.estimatedDocumentCount();
+    if (count === 0) {
+      await Opportunity.insertMany(opportunities);
+      console.log(`✅ Seeded ${opportunities.length} opportunities on boot`);
+    }
+  } catch (err) {
+    // Non-fatal: don't crash the server if seeding fails.
+    console.error("⚠️  Boot seeding skipped:", err.message);
+  }
+})();
+
+const server = http.createServer(app);
+
+server.listen(env.port, () => {
+  console.log(`🚀 SkillSphere backend running on http://localhost:${env.port}`);
+  console.log(`   Environment: ${env.nodeEnv}`);
+});

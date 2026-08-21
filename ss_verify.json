@@ -1,0 +1,229 @@
+◇ injected env (7) from .env // tip: ⌘ enable debugging { debug: true }
+ℹ️  Using in-memory MongoDB (no MONGO_URI configured)
+✅ MongoDB connected successfully
+[0mGET /api/health [32m200[0m 2.309 ms - 82[0m
+[0mPOST /api/auth/register [32m201[0m 90.567 ms - 317[0m
+[0mGET /api/auth/me [32m200[0m 4.585 ms - 117[0m
+[0mGET /api/opportunities?limit=3 [32m200[0m 4.804 ms - 1988[0m
+[0mPUT /api/profile [32m200[0m 9.326 ms - 445[0m
+[0mGET /api/recommendations?limit=3 [32m200[0m 9.189 ms - 2214[0m
+[0mPOST /api/saved/6a7aee0babaa603c4f2c8a8f [32m201[0m 4.069 ms - 230[0m
+[0mGET /api/saved [32m200[0m 7.233 ms - 865[0m
+{
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "timestamp": "2026-08-11T09:40:27.882Z",
+      "service": "SkillSphere API"
+    }
+  },
+  "register": {
+    "status": 201,
+    "hasToken": true
+  },
+  "me": 200,
+  "opps": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "count": 3,
+      "total": 8,
+      "page": 1,
+      "pages": 3,
+      "opportunities": [
+        {
+          "_id": "6a7aee0babaa603c4f2c8a92",
+          "title": "Global AI Hackathon 2026",
+          "description": "48-hour online hackathon. Build an AI-powered product with a team. Prizes, recruiter visibility and swag. Open to all skill levels.",
+          "type": "hackathon",
+          "organization": "HackWorld",
+          "url": "https://example.com/hackathons/ai-2026",
+          "skills": [
+            "Python",
+            "Machine Learning",
+            "React"
+          ],
+          "domain": "AI / ML",
+          "location": "Remote",
+          "remote": true,
+          "deadline": "2026-09-10T00:00:00.000Z",
+          "tags": [
+            "hackathon",
+            "ai",
+            "team"
+          ],
+          "source": "manual",
+          "status": "active",
+          "embeddingId": null,
+          "__v": 0,
+          "createdAt": "2026-08-11T09:40:27.856Z",
+          "updatedAt": "2026-08-11T09:40:27.856Z"
+        },
+        {
+          "_id": "6a7aee0babaa603c4f2c8a91",
+          "title": "Google Cloud Scholarship Program",
+          "description": "Fully funded cloud certification track for students. Learn GCP, Docker and Kubernetes with mentorship and a capstone project.",
+          "type": "scholarship",
+          "organization": "Cloud Foundation",
+          "url": "https://example.com/scholarships/gcp",
+          "skills": [
+            "Cloud",
+            "Docker",
+            "Kubernetes"
+          ],
+          "domain": "Cloud / DevOps",
+          "location": "Remote",
+          "remote": true,
+          "deadline": "2026-11-01T00:00:00.000Z",
+          "tags": [
+            "cloud",
+            "devops",
+            "scholarship"
+          ],
+          "source": "manual",
+          "status": "active",
+          "embeddingId": null,
+          "__v": 0,
+          "createdAt": "2026-08-11T09:40:27.856Z",
+          "updatedAt": "2026-08-11T09:40:27.856Z"
+        },
+        {
+          "_id": "6a7aee0babaa603c4f2c8a90",
+          "title": "Full Stack Developer (Entry Level)",
+          "description": "Join a fast-growing startup building SaaS tools. You will own features end-to-end with Node.js, Express and React. Great for new grads.",
+          "type": "job",
+          "organization": "ByteForge",
+          "url": "https://example.com/careers/fullstack",
+          "skills": [
+            "Node.js",
+            "Express",
+            "React",
+            "MongoDB"
+          ],
+          "domain": "Software Engineering",
+          "location": "Hyderabad",
+          "remote": false,
+          "deadline": "2026-08-31T00:00:00.000Z",
+          "tags": [
+            "fullstack",
+            "node",
+            "react"
+          ],
+          "source": "manual",
+          "status": "active",
+          "embeddingId": null,
+          "__v": 0,
+          "createdAt": "2026-08-11T09:40:27.856Z",
+          "updatedAt": "2026-08-11T09:40:27.856Z"
+        }
+      ]
+    }
+  },
+  "oppsCount": 3,
+  "profile": 200,
+  "recs": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "count": 3,
+      "recommendations": [
+        {
+          "_id": "6a7aee0babaa603c4f2c8a8f",
+          "title": "Machine Learning Research Fellowship",
+          "description": "Research project on large language models and retrieval augmented generation. Publish at a top venue. Python, PyTorch and NLP experience preferred.",
+          "type": "fellowship",
+          "organization": "Quant Institute",
+          "url": "https://example.com/fellowships/ml",
+          "skills": [
+            "Python",
+            "PyTorch",
+            "NLP",
+            "Machine Learning"
+          ],
+          "domain": "AI / ML",
+          "location": "Remote",
+          "remote": true,
+          "deadline": "2026-10-15T00:00:00.000Z",
+          "tags": [
+            "research",
+            "ml",
+            "llm"
+          ],
+          "source": "manual",
+          "status": "active",
+          "embeddingId": null,
+          "__v": 0,
+          "createdAt": "2026-08-11T09:40:27.855Z",
+          "updatedAt": "2026-08-11T09:40:27.855Z",
+          "matchScore": 0.6,
+          "reason": "matches your skills (75%), aligns with your interests, is a fellowship you prefer"
+        },
+        {
+          "_id": "6a7aee0babaa603c4f2c8a92",
+          "title": "Global AI Hackathon 2026",
+          "description": "48-hour online hackathon. Build an AI-powered product with a team. Prizes, recruiter visibility and swag. Open to all skill levels.",
+          "type": "hackathon",
+          "organization": "HackWorld",
+          "url": "https://example.com/hackathons/ai-2026",
+          "skills": [
+            "Python",
+            "Machine Learning",
+            "React"
+          ],
+          "domain": "AI / ML",
+          "location": "Remote",
+          "remote": true,
+          "deadline": "2026-09-10T00:00:00.000Z",
+          "tags": [
+            "hackathon",
+            "ai",
+            "team"
+          ],
+          "source": "manual",
+          "status": "active",
+          "embeddingId": null,
+          "__v": 0,
+          "createdAt": "2026-08-11T09:40:27.856Z",
+          "updatedAt": "2026-08-11T09:40:27.856Z",
+          "matchScore": 0.2,
+          "reason": "matches your skills (50%)"
+        },
+        {
+          "_id": "6a7aee0babaa603c4f2c8a8e",
+          "title": "Frontend Engineering Intern",
+          "description": "Build React components and reusable UI libraries. Work with our design system team on a production web app. Strong JavaScript and CSS skills required.",
+          "type": "internship",
+          "organization": "Nova Labs",
+          "url": "https://example.com/jobs/frontend-intern",
+          "skills": [
+            "React",
+            "JavaScript",
+            "CSS",
+            "HTML"
+          ],
+          "domain": "Web Development",
+          "location": "Bangalore",
+          "remote": true,
+          "deadline": "2026-09-30T00:00:00.000Z",
+          "tags": [
+            "frontend",
+            "react",
+            "internship"
+          ],
+          "source": "manual",
+          "status": "active",
+          "embeddingId": null,
+          "__v": 0,
+          "createdAt": "2026-08-11T09:40:27.854Z",
+          "updatedAt": "2026-08-11T09:40:27.854Z",
+          "matchScore": 0.16,
+          "reason": "is a internship you prefer"
+        }
+      ]
+    }
+  },
+  "recsCount": 3,
+  "save": 201,
+  "listSaved": 1
+}
