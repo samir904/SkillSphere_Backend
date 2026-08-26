@@ -1,6 +1,7 @@
 // Profile controller: get/update the current user's profile (one per user)
 const Profile = require("../models/Profile");
 const ErrorResponse = require("../utils/errorResponse");
+const vectorService = require("../services/vectorService");
 
 exports.getProfile = async (req, res, next) => {
   try {
@@ -21,6 +22,8 @@ exports.upsertProfile = async (req, res, next) => {
       runValidators: true,
       setDefaultsOnInsert: true,
     });
+    // Fire-and-forget embedding refresh
+    vectorService.embedProfile(profile).catch(() => {});
     res.json({ success: true, profile });
   } catch (err) {
     if (err.code === 11000) {

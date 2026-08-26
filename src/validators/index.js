@@ -59,4 +59,14 @@ const opportunitySchema = Joi.object({
   status: Joi.string().valid("active", "expired", "draft").default("active"),
 });
 
-module.exports = { registerSchema, loginSchema, profileSchema, opportunitySchema };
+const searchSchema = Joi.object({
+  query: Joi.string().trim().min(3).max(300).required(),
+});
+
+module.exports = {
+  registerSchema,
+  loginSchema,
+  profileSchema,
+  opportunitySchema,
+  searchSchema,
+};

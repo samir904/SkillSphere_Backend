@@ -81,6 +81,12 @@ const opportunitySchema = new mongoose.Schema(
       type: String,
       default: null,
     },
+    // Cached embedding vector (kept out of default queries - can be large)
+    embedding: {
+      type: [Number],
+      select: false,
+      default: [],
+    },
   },
   { timestamps: true }
 );

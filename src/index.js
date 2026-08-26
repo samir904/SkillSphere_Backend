@@ -3,21 +3,30 @@ const http = require("http");
 const app = require("./app");
 const connectDB = require("./config/db");
 const env = require("./config/env");
+const ensureAdmin = require("./utils/ensureAdmin");
 
 // Connect to database
 connectDB();
+
+// Idempotent admin bootstrap (create or promote, defaults to dev@admin.com)
+ensureAdmin();
 
 // Seed sample opportunities on boot (idempotent: only when none exist).
 // This keeps the running app populated even with the in-memory MongoDB,
 // whose data is separate from a one-off `node src/seed.js` process.
 const Opportunity = require("./models/Opportunity");
+const vectorService = require("./services/vectorService");
 const { opportunities } = require("./seedData");
 (async () => {
   try {
     const count = await Opportunity.estimatedDocumentCount();
     if (count === 0) {
-      await Opportunity.insertMany(opportunities);
+      const docs = await Opportunity.insertMany(opportunities);
       console.log(`✅ Seeded ${opportunities.length} opportunities on boot`);
+      // Fire-and-forget embeddings so new docs become semantically searchable
+      for (const doc of docs) {
+        vectorService.embedOpportunity(doc).catch(() => {});
+      }
     }
   } catch (err) {
     // Non-fatal: don't crash the server if seeding fails.

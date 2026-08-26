@@ -17,5 +17,7 @@ router.use("/profile", require("./profile"));
 router.use("/opportunities", require("./opportunities"));
 router.use("/recommendations", require("./recommendations"));
 router.use("/saved", require("./saved"));
+router.use("/search", require("./search"));
+router.use("/admin", require("./admin"));
 
 module.exports = router;

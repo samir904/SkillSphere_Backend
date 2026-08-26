@@ -1,6 +1,7 @@
 // Opportunity controller: CRUD + listing with filters
 const Opportunity = require("../models/Opportunity");
 const ErrorResponse = require("../utils/errorResponse");
+const vectorService = require("../services/vectorService");
 
 // GET /api/opportunities?type=&domain=&location=&remote=&search=&page=&limit=
 exports.listOpportunities = async (req, res, next) => {
@@ -52,6 +53,8 @@ exports.getOpportunity = async (req, res, next) => {
 exports.createOpportunity = async (req, res, next) => {
   try {
     const opportunity = await Opportunity.create(req.body);
+    // Fire-and-forget embedding + vector upsert
+    vectorService.embedOpportunity(opportunity).catch(() => {});
     res.status(201).json({ success: true, opportunity });
   } catch (err) {
     next(err);
@@ -65,6 +68,8 @@ exports.updateOpportunity = async (req, res, next) => {
       runValidators: true,
     });
     if (!opportunity) return next(new ErrorResponse("Opportunity not found", 404));
+    // Re-embed in the background since the content changed
+    vectorService.embedOpportunity(opportunity, { force: true }).catch(() => {});
     res.json({ success: true, opportunity });
   } catch (err) {
     next(err);
