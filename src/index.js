@@ -1,4 +1,7 @@
 // Entry point for SkillSphere backend
+// Load local environment variables before importing modules that read them.
+require("dotenv").config({ quiet: true });
+
 const http = require("http");
 const app = require("./app");
 const connectDB = require("./config/db");
