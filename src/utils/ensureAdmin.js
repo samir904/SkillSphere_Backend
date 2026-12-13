@@ -7,6 +7,13 @@ const User = require("../models/User");
 
 const ensureAdmin = async () => {
   try {
+    const usesPersistentDB = env.mongoURI && env.mongoURI !== "mongodb://localhost:27017/skillsphere";
+    const requiresExplicitAdmin = env.nodeEnv === "production" || usesPersistentDB;
+    if (requiresExplicitAdmin && (!env.adminEmail || !process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD === "Admin@1234")) {
+      console.warn("Admin bootstrap skipped: set ADMIN_EMAIL and a non-default ADMIN_PASSWORD for persistent or production databases.");
+      return null;
+    }
+
     const email = (env.adminEmail || "dev@admin.com").toLowerCase();
     const password = process.env.ADMIN_PASSWORD || "Admin@1234";
 

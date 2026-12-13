@@ -8,19 +8,13 @@ const connectDB = require("./config/db");
 const env = require("./config/env");
 const ensureAdmin = require("./utils/ensureAdmin");
 
-// Connect to database
-connectDB();
-
-// Idempotent admin bootstrap (create or promote, defaults to dev@admin.com)
-ensureAdmin();
-
 // Seed sample opportunities on boot (idempotent: only when none exist).
 // This keeps the running app populated even with the in-memory MongoDB,
 // whose data is separate from a one-off `node src/seed.js` process.
 const Opportunity = require("./models/Opportunity");
 const vectorService = require("./services/vectorService");
 const { opportunities } = require("./seedData");
-(async () => {
+async function seedOpportunities() {
   try {
     const count = await Opportunity.estimatedDocumentCount();
     if (count === 0) {
@@ -35,11 +29,23 @@ const { opportunities } = require("./seedData");
     // Non-fatal: don't crash the server if seeding fails.
     console.error("⚠️  Boot seeding skipped:", err.message);
   }
-})();
+}
 
-const server = http.createServer(app);
+async function start() {
+  // Atlas can take longer than Mongoose's query buffering timeout to connect.
+  // Complete database initialization before running queries or accepting requests.
+  await connectDB();
+  await ensureAdmin();
+  await seedOpportunities();
 
-server.listen(env.port, () => {
-  console.log(`🚀 SkillSphere backend running on http://localhost:${env.port}`);
-  console.log(`   Environment: ${env.nodeEnv}`);
+  const server = http.createServer(app);
+  server.listen(env.port, () => {
+    console.log(`🚀 SkillSphere backend running on http://localhost:${env.port}`);
+    console.log(`   Environment: ${env.nodeEnv}`);
+  });
+}
+
+start().catch((err) => {
+  console.error("Backend startup failed:", err.message);
+  process.exit(1);
 });
